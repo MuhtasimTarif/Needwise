@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NeedWise | Catalog and FairPrice</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">NeedWise</a>
+      <span>Catalog &amp; FairPrice</span>
+    </header>
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">STUDENT SHOPPING, MADE CLEARER</p>
+        <h1>Find useful items at a price you can understand.</h1>
+        <p>Browse the sample catalog and compare a listing with its own recent price history.</p>
+      </section>
+
+      <aside class="sample-note" aria-label="Sample data note">
+        Demo catalog and price history use illustrative sample data, not live market prices.
+      </aside>
+
+      <section class="catalog-layout" aria-label="Product catalog">
+        <form id="filters" class="filters">
+          <h2>Find products</h2>
+          <label for="search">Search</label>
+          <input id="search" name="search" type="search" placeholder="Kettle, study, seller..." />
+
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">All categories</option>
+          </select>
+
+          <div class="two-fields">
+            <div><label for="min-price">Min BDT</label><input id="min-price" name="min_price" type="number" min="0" /></div>
+            <div><label for="max-price">Max BDT</label><input id="max-price" name="max_price" type="number" min="0" /></div>
+          </div>
+
+          <label for="min-rating">Minimum rating</label>
+          <select id="min-rating" name="min_rating">
+            <option value="">Any rating</option>
+            <option value="3">3 stars and up</option>
+            <option value="4">4 stars and up</option>
+            <option value="4.5">4.5 stars and up</option>
+          </select>
+
+          <label class="check-line"><input id="in-stock" name="in_stock_only" type="checkbox" /> In stock only</label>
+          <button class="button button-dark" type="submit">Apply filters</button>
+          <button class="button button-quiet" id="clear-filters" type="button">Clear filters</button>
+        </form>
+
+        <section class="results-panel">
+          <div class="results-heading">
+            <div><p class="eyebrow">THE NEEDWISE CATALOG</p><h2>Sample listings</h2></div>
+            <label class="sort-control" for="sort">Sort by
+              <select id="sort"><option value="price_asc">Price</option><option value="rating_desc">Rating</option></select>
+            </label>
+          </div>
+          <p id="status" class="status" role="status">Loading catalog…</p>
+          <div id="product-grid" class="product-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="price-dialog" class="price-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head"><div><p class="eyebrow">FAIRPRICE</p><h2 id="dialog-title">Price history</h2></div><button id="close-dialog" class="close-button" type="button" aria-label="Close">×</button></div>
+      <p id="dialog-note" class="sample-note"></p>
+      <p id="price-summary" class="price-summary"></p>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Recorded price</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+    </dialog>
+  </body>
+</html>
